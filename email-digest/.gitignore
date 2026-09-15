@@ -1,0 +1,7 @@
+config.yaml
+state/*credentials*.json
+state/*token*.json
+state/processed_*.json
+state/pending_replies.json
+__pycache__/
+*.pyc

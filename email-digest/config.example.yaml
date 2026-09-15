@@ -1,0 +1,85 @@
+# Копирай този файл на config.yaml и попълни с твоите данни.
+# config.yaml е в .gitignore и няма да бъде качен в git.
+
+accounts:
+  - name: account1
+    email: "first.account@gmail.com"
+    credentials_file: "state/account1_credentials.json"   # изтеглен от Google Cloud Console
+    token_file: "state/account1_token.json"                # създава се автоматично при първо влизане
+  - name: account2
+    email: "second.account@gmail.com"
+    credentials_file: "state/account2_credentials.json"
+    token_file: "state/account2_token.json"
+
+# Акаунтът, от който ще се изпраща отчетът (трябва да е един от горните).
+report_sender_account: account1
+# На кой имейл да се изпраща готовият отчет (може да е твоят собствен адрес).
+report_recipient: "kidsbg@gmail.com"
+
+# Домейни/подателски адреси с висок приоритет — винаги в началото на отчета.
+priority_senders:
+  - "azbuki.bg"
+  - "az-buki.bg"
+  - "mon.bg"          # Министерство на образованието и науката
+  - "edu.mon.bg"
+
+# Домейни, разпознавани като образователни — за писма и за линкове вътре в тях.
+educational_domains:
+  - "azbuki.bg"
+  - "az-buki.bg"
+  - "mon.bg"
+  - "edu.mon.bg"
+  - "ucha.se"
+  - "uchi.bg"
+  - "khanacademy.org"
+  - "coursera.org"
+  - "edx.org"
+  - "duolingo.com"
+  - "wordwall.net"
+  - "liveworksheets.com"
+  - "britishcouncil.org"
+  - "scholastic.com"
+
+# Допълнителни ключови думи в темата/съдържанието, показващи образователно съдържание
+# (когато домейнът не е в списъка по-горе, но темата явно е учебна).
+educational_keywords:
+  - "училище"
+  - "учебник"
+  - "домашно"
+  - "курс"
+  - "урок"
+  - "образование"
+  - "олимпиада"
+  - "конкурс за ученици"
+  - "school"
+  - "lesson"
+  - "homework"
+  - "course"
+  - "curriculum"
+
+# Ключови фрази, показващи че писмото очаква отговор от теб.
+reply_expected_keywords:
+  - "моля отговорете"
+  - "моля потвърдете"
+  - "очакваме отговор"
+  - "очакваме твоя отговор"
+  - "please respond"
+  - "please reply"
+  - "please confirm"
+  - "let us know"
+  - "looking forward to your reply"
+  - "kindly confirm"
+
+# Колко дни назад да се пази история на "чакащи отговор" писма, преди да отпаднат сами.
+reply_reminder_max_age_days: 14
+
+# По желание: Anthropic API ключ за по-качествени резюмета и превод от английски.
+# Може да се зададе и чрез environment variable ANTHROPIC_API_KEY вместо тук.
+anthropic_api_key: ""
+anthropic_model: "claude-sonnet-5"
+
+# Максимален брой линкове, проверявани на писмо (за да не се забавя твърде много).
+max_links_per_email: 5
+
+# Максимален брой писма, обработвани на акаунт при едно пускане.
+max_messages_per_run: 50
